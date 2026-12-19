@@ -1336,6 +1336,7 @@ body{color:var(--text)}
                                 <option value="188">188 – Escritural B2B</option>
                                 <option value="109">109 – Direta</option>
                                 <option value="150">150 – Direta Dólar</option>
+                                <option value="175">175 – Direta (BoleCode)</option>
                                 <option value="180">180 – Direta</option>
                                 <option value="198">198 – Direta (15 dígitos)</option>
                             </select>
@@ -1362,6 +1363,7 @@ body{color:var(--text)}
                                 <option value="06">06 – Alterar vencimento</option>
                                 <option value="09">09 – Protestar</option>
                                 <option value="31">31 – Alterar dados</option>
+                                <option value="34">34 – Baixa de boleto proposta</option>
                                 <option value="35">35 – Cancelar instrução</option>
                                 <option value="49">49 – Dados extras</option>
                                 <option value="71">71 – BoleCode</option>
@@ -1376,21 +1378,21 @@ body{color:var(--text)}
                         <div class="field" style="width:140px">
                             <label for="r_instrucao2">2ª Instrução</label>
                             <input type="text" id="r_instrucao2" placeholder="Ex: 00" maxlength="2" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'')">
-                            <span class="field-hint">Pos. 159–160</span>
+                            <span class="field-hint">Pos. 159–160 · Prazo: 392–393</span>
                         </div>
                     </div>
 
-                    <div class="config-section-title">Faixa Nosso Número (obrigatória)</div>
+                    <div class="config-section-title">Faixa do Nosso Número (opcional)</div>
                     <div class="config-row">
                         <div class="field" style="width:160px">
                             <label for="r_faixaInicial">Inicial</label>
                             <input type="text" id="r_faixaInicial" placeholder="Ex: 00000001" maxlength="8" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'')">
-                            <span class="field-hint">Obrigatório</span>
+                            <span class="field-hint">Opcional · informe os dois limites</span>
                         </div>
                         <div class="field" style="width:160px">
                             <label for="r_faixaFinal">Final</label>
                             <input type="text" id="r_faixaFinal" placeholder="Ex: 99999999" maxlength="8" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'')">
-                            <span class="field-hint">Obrigatório</span>
+                            <span class="field-hint">Opcional · informe os dois limites</span>
                         </div>
                     </div>
 
@@ -1404,7 +1406,7 @@ body{color:var(--text)}
             <div class="card cn-upload" id="r_uploadPanel">
                 <div class="card-header"><h3><span class="cn-step" aria-hidden="true">02</span> Arquivo de remessa</h3></div>
                 <div class="card-body">
-                    <p>Selecione o arquivo com os registros que você quer conferir.</p>
+                    <p>Remessa padrão Itaú Cobrança CNAB 400 (jul/2022). Os parâmetros servem para conferência adicional; a análise é local e não substitui a homologação do Itaú.</p>
                     <div class="drop-zone" id="r_dropZone" onclick="document.getElementById('r_fileInput').click()" ondragover="handleDragOver(event,'r_dropZone')" ondragleave="handleDragLeave(event,'r_dropZone')" ondrop="handleDrop(event,'r')">
                         <span class="drop-icon"><svg class="cn-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/></svg></span>
                         <div class="drop-title">Arraste o arquivo até aqui</div>
@@ -1475,7 +1477,7 @@ body{color:var(--text)}
                 <div class="card">
                     <div class="card-header"><h3><svg class="cn-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg> E-mail de ocorrências</h3></div>
                     <div class="card-body">
-                        <div class="email-box" id="r_emailTexto"></div>
+                        <div class="email-box" style="white-space:pre-wrap" id="r_emailTexto"></div>
                         <div style="margin-top:12px;">
                             <button class="btn btn-outline btn-sm" onclick="copiarEmail('r')">📋 Copiar</button>
                         </div>
@@ -1550,6 +1552,7 @@ body{color:var(--text)}
                                 <option value="188">188 – Escritural B2B</option>
                                 <option value="109">109 – Direta</option>
                                 <option value="150">150 – Direta Dólar</option>
+                                <option value="175">175 – Direta (BoleCode)</option>
                                 <option value="180">180 – Direta</option>
                                 <option value="198">198 – Direta (15 díg)</option>
                             </select>
@@ -1559,8 +1562,8 @@ body{color:var(--text)}
                             <label for="i_codigoCarteira">Cód. Carteira</label>
                             <select id="i_codigoCarteira">
                                 <option value="">—</option>
-                                <option value="E">E – Escritural</option>
-                                <option value="D">D – Direta</option>
+                                <option value="E">E</option>
+                                <option value="D">D</option>
                                 <option value="I">I</option>
                                 <option value="U">U</option>
                             </select>
@@ -1574,11 +1577,11 @@ body{color:var(--text)}
                         <div class="field" style="width:140px">
                             <label for="i_instrucao2">2ª Instrução</label>
                             <input type="text" id="i_instrucao2" placeholder="Ex: 00" maxlength="2" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'')">
-                            <span class="field-hint">Pos. 159–160</span>
+                            <span class="field-hint">Pos. 159–160 · Prazo: 392–393</span>
                         </div>
                     </div>
 
-                    <div class="config-section-title">Boletos (até 6)</div>
+                    <div class="config-section-title">Conferência opcional: primeiros 6 boletos</div>
                     <div class="reg-header-row">
                         <div class="reg-col-label"></div>
                         <div class="reg-col"><span class="reg-col-title">Nosso Número (8)</span></div>
@@ -1597,7 +1600,7 @@ body{color:var(--text)}
             <div class="card cn-upload" id="i_uploadPanel">
                 <div class="card-header"><h3><span class="cn-step" aria-hidden="true">02</span> Arquivo de remessa</h3></div>
                 <div class="card-body">
-                    <p>Selecione o arquivo com os registros que você quer conferir.</p>
+                    <p>Remessa padrão Itaú Cobrança CNAB 400 (jul/2022). Os parâmetros servem para conferência adicional; a análise é local e não substitui a homologação do Itaú.</p>
                     <div class="drop-zone" id="i_dropZone" onclick="document.getElementById('i_fileInput').click()" ondragover="handleDragOver(event,'i_dropZone')" ondragleave="handleDragLeave(event,'i_dropZone')" ondrop="handleDrop(event,'i')">
                         <span class="drop-icon"><svg class="cn-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/></svg></span>
                         <div class="drop-title">Arraste o arquivo até aqui</div>
@@ -1665,7 +1668,7 @@ body{color:var(--text)}
                 <div class="card">
                     <div class="card-header"><h3><svg class="cn-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg> E-mail de ocorrências</h3></div>
                     <div class="card-body">
-                        <div class="email-box" id="i_emailTexto"></div>
+                        <div class="email-box" style="white-space:pre-wrap" id="i_emailTexto"></div>
                         <div style="margin-top:12px;">
                             <button class="btn btn-outline btn-sm" onclick="copiarEmail('i')">📋 Copiar</button>
                         </div>
@@ -1741,6 +1744,7 @@ body{color:var(--text)}
             '115': { obs: '', cod: '', tipo: 'D', desc: 'DIRETA' },
             '188': { obs: 'F', cod: 'I', tipo: 'E', desc: 'ESCRITURAL B2B' },
             '109': { obs: 'E', cod: 'I', tipo: 'D', desc: 'DIRETA' },
+            '175': { obs: '', cod: null, tipo: 'D', desc: 'DIRETA (BOLECODE)' },
             '150': { obs: 'E', cod: 'U', tipo: 'D', desc: 'DIRETA DÓLAR' },
             '180': { obs: 'E', cod: 'I', tipo: 'D', desc: 'DIRETA' },
             '198': { obs: 'C', cod: 'I', tipo: 'D', desc: 'DIRETA (15 DÍGITOS)' }
@@ -1757,27 +1761,17 @@ body{color:var(--text)}
 
         function isZeros(s) { return /^0+$/.test(s); }
 
-        function isBrancosOuZeros(s) { return /^[ 0]*$/.test(s); }
-
         function isBrancos(s) { return /^ *$/.test(s); }
 
         function isUFValida(s) { return ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB',
                 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO'
             ].indexOf(s.toUpperCase().trim()) >= 0; }
 
-        function isDataValida(s) { if (!/^\d{6}$/.test(s)) return false; var d = parseInt(s.substring(0, 2), 10),
-                m = parseInt(s.substring(2, 4), 10), a = parseInt(s.substring(4, 6), 10) + 2000; if (m < 1 || m > 12)
-                return false; var dias = [0, 31, a % 4 === 0 ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]; return d >= 1 &&
-                d <= dias[m]; }
-
-        function dataAnteriorAtual(s) { var d = parseInt(s.substring(0, 2), 10), m = parseInt(s.substring(2, 4), 10) - 1,
-                a = parseInt(s.substring(4, 6), 10) + 2000; return new Date(a, m, d) <= new Date(); }
-
         function formatZeros(s, n) { return padLeft(String(s).trim(), n, '0'); }
 
         function carteiraOficial(num) { return CARTEIRAS[formatZeros(num || '', 3)] || null; }
 
-        function descOcorrencia(cod) { var c = formatZeros(cod, 2); return OCORRENCIAS[c] || (cod ? 'Código não reconhecido' :
+        function descOcorrencia(cod) { var c = formatZeros(cod, 2); return OCORRENCIAS[c] || (c === '34' ? 'Baixa de boleto proposta (nota 10)' : cod ? 'Código não reconhecido' :
                 '—'); }
 
         function mkV(campo, linha, pos, esperado, encontrado, tipo, ok) {
@@ -1819,11 +1813,15 @@ body{color:var(--text)}
             tbody.insertBefore(tr, tbody.firstChild);
         }
 
+        function celulaCSV(valor) {
+            var texto = String(valor);
+            if (/^[\s\uFEFF]*[=+\-@]|^[\t\r\n]/.test(texto)) texto = "'" + texto;
+            return '"' + texto.replace(/"/g, '""') + '"';
+        }
         function exportLog() {
             if (!auditLog.length) { showToast('Nenhum log para exportar', 'error'); return; }
             var lines = ['"Data/Hora","Operador","Ação","Detalhe"'];
-            auditLog.forEach(function(e) { lines.push([e.ts, e.operador, e.action, e.detail].map(function(c) { return '"' +
-                        String(c).replace(/"/g, '""') + '"'; }).join(',')); });
+            auditLog.forEach(function(e) { lines.push([e.ts, e.operador, e.action, e.detail].map(celulaCSV).join(',')); });
             addLog('Exportação', 'Log de auditoria exportado');
             var blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
             var a = document.createElement('a');
@@ -1922,26 +1920,34 @@ body{color:var(--text)}
             var info = document.getElementById(aba + '_fileInfo');
             var st = state[aba];
             var reader = new FileReader();
+            var revisao = (st.fileRevision || 0) + 1;
+            st.fileRevision = revisao;
+            st.fileObj = null;
+            st.rawText = '';
+            st.allValidations = [];
+            st.filteredValidations = [];
+            info.className = 'file-selected';
+            info.textContent = 'Lendo ' + file.name + '…';
+            ['_summarySection','_resultsSection','_emailSection'].forEach(function(id) {
+                document.getElementById(aba + id).classList.add('hidden');
+            });
 
             reader.onload = function(ev) {
+                if (st.fileRevision !== revisao) return;
                 var buffer = ev.target.result;
                 var text = '';
                 var encoding = 'desconhecido';
 
                 // Tenta decodificar como UTF-8
                 try {
-                    var decoderUtf8 = new TextDecoder('utf-8', { fatal: true });
+                    var decoderUtf8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
                     text = decoderUtf8.decode(buffer);
-                    // Verifica se há caracteres de substituição ( ) que indicam falha
-                    if (text.indexOf('\uFFFD') >= 0) {
-                        throw new Error('contém caracteres de substituição');
-                    }
                     encoding = 'UTF-8';
                 } catch (e) {
                     // Fallback para ISO-8859-1 (Latin-1)
                     var decoderLatin = new TextDecoder('iso-8859-1');
                     text = decoderLatin.decode(buffer);
-                    encoding = 'ISO-8859-1 (Latin-1)';
+                    encoding = 'Windows-1252 (fallback de byte único)';
                 }
 
                 st.rawText = text;
@@ -1962,6 +1968,8 @@ body{color:var(--text)}
             };
 
             reader.onerror = function() {
+                if (st.fileRevision !== revisao) return;
+                info.textContent = 'Não foi possível ler ' + file.name;
                 showToast('Erro ao ler o arquivo', 'error');
                 addLog('Erro', 'Falha na leitura do arquivo');
             };
@@ -1974,7 +1982,7 @@ body{color:var(--text)}
                 cod = document.getElementById(idCodigo);
             if (!sel || !cod) return;
             var c = carteiraOficial(sel.value);
-            if (c) cod.value = c.cod || '';
+            cod.value = c && c.cod ? c.cod : '';
         }
 
         // ============= NORMALIZAÇÃO DE STRINGS =============
@@ -1983,437 +1991,327 @@ body{color:var(--text)}
             return String(s).trim().replace(/\s+/g, ' ').normalize('NFC');
         }
 
-        // ============= VALIDAÇÃO =============
-        function validarHeader(linha, numLinha, cfg) {
-            var res = [];
+        // Itaú CNAB 400 Cobrança, remessa §3.1 / notas do manual de julho de 2022.
+        var CNAB_REVISAO = 'itau-2022-auditoria-v1';
+        var ESPECIES = new Set('01 02 03 04 05 06 07 08 09 13 15 16 17 18 33 99'.split(' '));
+        var INSTRUCOES = new Set('00 02 03 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 35 36 37 38 39 40 42 43 44 45 46 47 51 52 53 54 56 57 58 59 61 62 66 67 70 71 72 73 74 75 78 79 80 81 82 83 84 86 87 88 89 90 91 92 93 94 95 96 97 98'.split(' '));
+        var ALEGACOES = new Set('1313 1321 1339 1347 1354 1362 1370 1388 1396 1404 1412 1420 1438 1446 1453 1461 1479 1487 1495 1503 1719 1727 1735 1750 1768 1776 1784 1792 1800 1818 1826 1834 1842'.split(' '));
+        var CANCELAMENTOS = new Set(['1156', '2261', '2196']);
+        var INSTR_COM_VALOR = new Set('02 04 05 06 07 08 09 10 11 18 34 36 37 38'.split(' '));
+        var INSTR_PROTESTO = new Set('09 35 36 42 81 82'.split(' '));
+        var TIPO_NOME = {0: 'Header', 1: 'Detalhe Obrigatório', 2: 'Multa (Tipo 2)', 3: 'BoleCode (Tipo 3)', 4: 'Rateio (Tipo 4)', 5: 'Complemento (Tipo 5)', 9: 'Trailer'};
 
-            function add(c, p, e, f, ok) { res.push(mkV(c, numLinha, p, e, f, 'Header', ok)); }
-            if (linha.length !== 400) res.push(mkV('Comprimento', numLinha, 'Toda linha', '400 caracteres', linha.length +
-                ' caracteres', 'Header', false));
-            add('Tipo Registro', 'Pos. 1', '0', linha[0] || '', (linha[0] || '') === '0');
-            add('Tipo Operação', 'Pos. 2', '1', linha[1] || '', (linha[1] || '') === '1');
-            var litRem = linha.substring(2, 9).trim();
-            add('Literal Remessa', '3–9', 'REMESSA', litRem, litRem === 'REMESSA');
-            var tipoServ = linha.substring(9, 11);
-            add('Cód. Serviço', '10–11', '01', tipoServ, tipoServ === '01');
-            var litServ = linha.substring(11, 26).trim();
-            add('Literal Serviço', '12–26', 'COBRANCA', litServ, litServ === 'COBRANCA');
-            var ag = linha.substring(26, 30);
-            if (cfg.agencia) { add('Agência', '27–30', formatZeros(cfg.agencia, 4), ag, ag === formatZeros(cfg.agencia,
-                    4)); } else { add('Agência', '27–30', '', ag, false); }
-            var z31 = linha.substring(30, 32);
-            add('Zeros', '31–32', '00', z31, z31 === '00' || isBrancosOuZeros(z31));
-            var conta = linha.substring(32, 37);
-            if (cfg.contaCliente) { add('Conta Corrente', '33–37', formatZeros(cfg.contaCliente, 5), conta, conta ===
-                    formatZeros(cfg.contaCliente, 5)); } else { add('Conta Corrente', '33–37', '', conta, false); }
-            var dac = linha[37] || '';
-            if (cfg.dacConta) { add('DAC Ag/Conta', '38', cfg.dacConta, dac, dac === cfg.dacConta); } else { add(
-                    'DAC Ag/Conta', '38', '', dac, false); }
-            var br39 = linha.substring(38, 46);
-            add('Brancos', '39–46', 'Brancos/zeros', br39, isBrancosOuZeros(br39));
-            var razao = normalizarTexto(linha.substring(46, 76));
-            if (cfg.razaoSocial) {
-                var rEsp = normalizarTexto(cfg.razaoSocial);
-                add('Razão Social', '47–76', rEsp, razao, razao === rEsp);
-            } else {
-                add('Razão Social', '47–76', '', razao, false);
+        function modulo10(digitos) {
+            var soma = 0, peso = 2;
+            for (var i = digitos.length - 1; i >= 0; i--) {
+                var p = Number(digitos[i]) * peso;
+                soma += p > 9 ? p - 9 : p;
+                peso = 3 - peso;
             }
-            var codBanco = linha.substring(76, 79);
-            add('Cód. Banco', '77–79', '341', codBanco, codBanco === '341');
-            var nomeBanco = normalizarTexto(linha.substring(79, 94));
-            add('Nome Banco', '80–94', 'BANCO ITAU SA', nomeBanco, nomeBanco === 'BANCO ITAU SA');
-            var dataGer = linha.substring(94, 100);
-            add('Data Geração', '95–100', 'DDMMAA válido', dataGer, isDataValida(dataGer));
-            var filler = linha.substring(100, 394);
-            var fOk = true;
-            for (var i = 0; i < filler.length; i++) { if (filler[i] !== ' ') { fOk = false; break; } }
-            add('Filler', '101–394', 'Brancos', fOk ? 'OK' : 'inválido', fOk);
-            var seq = linha.substring(394, 400);
-            add('Nº Sequencial', '395–400', padLeft(String(numLinha), 6), seq, seq === padLeft(String(numLinha), 6));
-            return res;
+            return String((10 - soma % 10) % 10);
         }
 
-        function validarDetalhe(linha, numLinha, cfg, tipo, contadorDet, modoInstrucao, lastOcorrencia) {
-            tipo = tipo || 'Detalhe Obrigatório';
-            var res = [];
-
-            function add(c, p, e, f, ok) { res.push(mkV(c, numLinha, p, e, f, tipo, ok)); }
-            if (linha.length !== 400) res.push(mkV('Comprimento', numLinha, 'Toda linha', '400 caracteres', linha.length +
-                ' caracteres', tipo, false));
-            add('Tipo Registro', 'Pos. 1', '1', linha[0] || '', (linha[0] || '') === '1');
-
-            var codInsc = linha.substring(1, 3);
-            var tipoInsc = codInsc === '01' ? 'CPF Ben' : codInsc === '02' ? 'CNPJ Ben' : codInsc === '03' ?
-                'CPF BenFinal' : codInsc === '04' ? 'CNPJ BenFinal' : 'Inválido';
-            add('Cód. Inscrição', '2–3', '01/02/03/04', codInsc + ' (' + tipoInsc + ')', ['01', '02', '03', '04'].indexOf(
-                codInsc) >= 0);
-
-            var numInsc = linha.substring(3, 17);
-            if (cfg.numeroInscricao) {
-                var numOk = numInsc.toUpperCase() === cfg.numeroInscricao.toUpperCase();
-                add('Nº Inscrição', '4–17', cfg.numeroInscricao, numInsc, numOk);
-            } else { add('Nº Inscrição', '4–17', '', numInsc, false); }
-
-            var ag = linha.substring(17, 21);
-            if (cfg.agencia) { add('Agência', '18–21', formatZeros(cfg.agencia, 4), ag, ag === formatZeros(cfg.agencia,
-                    4)); } else { add('Agência', '18–21', '', ag, false); }
-
-            var z22 = linha.substring(21, 23);
-            add('Zeros', '22–23', '00', z22, z22 === '00' || isBrancosOuZeros(z22));
-
-            var conta = linha.substring(23, 28);
-            if (cfg.contaCliente) { add('Conta', '24–28', formatZeros(cfg.contaCliente, 5), conta, conta === formatZeros(
-                    cfg.contaCliente, 5)); } else { add('Conta', '24–28', '', conta, false); }
-
-            var dac29 = linha[28] || '';
-            if (cfg.dacConta) { add('DAC Ag/Conta', '29', cfg.dacConta, dac29, dac29 === cfg.dacConta); } else { add(
-                    'DAC Ag/Conta', '29', '', dac29, false); }
-
-            var br30 = linha.substring(29, 33);
-            add('Brancos', '30–33', 'Brancos', br30, isBrancos(br30));
-
-            var instrAleg = linha.substring(33, 37);
-            var ocorrLinha = linha.substring(108, 110);
-            if (ocorrLinha === '35' || ocorrLinha === '38') {
-                add('Instrução/Alegação Cancelada', '34–37', 'Código (ocorr 35/38)', instrAleg, isNumeric(instrAleg) &&
-                    instrAleg !== '0000');
-            } else {
-                add('Instrução/Alegação Cancelada', '34–37', '0000', instrAleg, instrAleg === '0000' || isBrancosOuZeros(
-                    instrAleg));
+        function docValido(s, cpf) {
+            if (!/^\d{14}$/.test(s) || (cpf && !s.startsWith('000'))) return false;
+            var d = cpf ? s.slice(3) : s;
+            if (/^(\d)\1+$/.test(d)) return false;
+            function dig(n, pesos) {
+                var soma = 0;
+                for (var i = 0; i < n; i++) soma += Number(d[i]) * pesos[i];
+                var resto = soma % 11;
+                return resto < 2 ? 0 : 11 - resto;
             }
+            return cpf ? Number(d[9]) === dig(9, [10,9,8,7,6,5,4,3,2]) && Number(d[10]) === dig(10, [11,10,9,8,7,6,5,4,3,2]) :
+                Number(d[12]) === dig(12, [5,4,3,2,9,8,7,6,5,4,3,2]) && Number(d[13]) === dig(13, [6,5,4,3,2,9,8,7,6,5,4,3,2]);
+        }
 
-            var uso = linha.substring(37, 62);
-            add('Uso da Empresa', '38–62', 'Livre', uso.trim() === '' ? '(vazio)' : uso, true);
+        function emailFormato(s) { return /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(s); }
+        function textoCNAB(s) { return /^[\x20-\x7E]*$/.test(s) && !s.includes('?') && (isBrancos(s) || s[0] !== ' '); }
+        function chavePixFormato(s) {
+            return isBrancos(s) || docValido(s.trimEnd(), false) || /^\+[1-9]\d{1,14}$/.test(s.trimEnd()) ||
+                /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(s.trimEnd()) || (s.trimEnd().length <= 77 && emailFormato(s.trimEnd()));
+        }
+        function dataOrdenavel(s) {
+            if (!/^(?:\d{6}|\d{8})$/.test(s)) return 0;
+            var d = Number(s.slice(0, 2)), m = Number(s.slice(2, 4));
+            var a = Number(s.slice(4)) + (s.length === 6 ? 2000 : 0);
+            if (a < 1000 || m < 1 || m > 12 || d < 1 || d > new Date(Date.UTC(a, m, 0)).getUTCDate()) return 0;
+            return a * 10000 + m * 100 + d;
+        }
+        function venceBoleto(venc, emissao) {
+            if (venc !== '999999') return dataOrdenavel(venc);
+            if (!dataOrdenavel(emissao)) return 0;
+            var d = new Date(Date.UTC(2000 + Number(emissao.slice(4)), Number(emissao.slice(2, 4)) - 1, Number(emissao.slice(0, 2)) + 15));
+            return d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
+        }
 
-            var nossoNum = linha.substring(62, 70);
-            var numCart = formatZeros(cfg.numeroCarteira || linha.substring(83, 86) || '', 3);
-            var regraCart = carteiraOficial(numCart);
-            var isEscritural = regraCart && regraCart.tipo === 'E';
-            var ocorrAtual = linha.substring(108, 110);
-
-            if (isEscritural && ocorrAtual === '01') {
-                add('Nosso Número', '63–70', '00000000 (escritural, ocorrência 01)', nossoNum, isZeros(nossoNum) ||
-                    nossoNum === '00000000');
-            } else {
-                var nossoNumOk = isNumeric(nossoNum) && nossoNum.length === 8;
-                add('Nosso Número', '63–70', '8 dígitos numéricos', nossoNum, nossoNumOk);
+        function validarArquivoCompleto(texto, cfg, modoInstrucao, encoding) {
+            cfg = cfg || {};
+            var linhas = texto.split(/\r\n|\r|\n/);
+            if (linhas[linhas.length - 1] === '') linhas.pop(); // um terminador é normal; linhas vazias internas não.
+            var validacoes = [], atual = null, header = null, nHeader = 0, nTrailer = 0, nDetalhe = 0;
+            var nnEntrada = new Set(), utf8 = encoding === 'UTF-8', encoder = utf8 ? new TextEncoder() : null;
+            var f0 = cfg.faixaInicial, f1 = cfg.faixaFinal;
+            var faixaOk = !f0 && !f1 || /^\d{1,8}$/.test(f0 || '') && /^\d{1,8}$/.test(f1 || '') && Number(f0) <= Number(f1);
+            function emitir(c, n, p, e, f, t, ok) { validacoes.push(mkV(c, n, p, e, f, t, !!ok)); }
+            function estrutura(c, n, p, e, f, ok) { emitir(c, n, p, e, f, 'Estrutura', ok); }
+            if (!faixaOk) emitir('Faixa do Nosso Número', 0, 'Parâmetros', 'Dois limites de até 8 dígitos; inicial ≤ final', (f0 || '∅') + ' a ' + (f1 || '∅'), 'Parâmetro', false);
+            function fecharBoleto() {
+                if (atual && ['03','04'].includes(atual.ci) && !atual.cont[5]) estrutura('Beneficiário final sem complemento', atual.n, '2–3', 'Registro tipo 5 para o beneficiário final (notas 1 e 30)', 'Ausente', false);
+                if (atual && atual.oc === '49' && !atual.cont[2]) estrutura('Alteração de multa', atual.n, '109–110', 'Registro tipo 2 após a ocorrência 49 (nota 6B)', 'Ausente', false);
+                atual = null;
             }
-
-            if (!(isEscritural && ocorrAtual === '01')) {
-                if (modoInstrucao && contadorDet >= 1 && contadorDet <= 6 && cfg.nossoNumero && cfg.nossoNumero[
-                        contadorDet]) {
-                    var nne = cfg.nossoNumero[contadorDet];
-                    add('Nosso Número (Instrução)', '63–70', formatZeros(nne, 8), nossoNum, formatZeros(nossoNum, 8) ===
-                        formatZeros(nne, 8));
-                } else {
-                    if (cfg.faixaInicial && cfg.faixaFinal && isNumeric(cfg.faixaInicial) && isNumeric(cfg
-                            .faixaFinal)) {
-                        var nn = parseInt(nossoNum, 10),
-                            fi = parseInt(cfg.faixaInicial, 10),
-                            ff = parseInt(cfg.faixaFinal, 10);
-                        var faixaOk = nn >= fi && nn <= ff;
-                        add('Faixa Nosso Número', '63–70', fi + ' a ' + ff, nossoNum, faixaOk);
-                    } else {
-                        add('Faixa Nosso Número', '63–70', 'Faixa inicial e final obrigatórias', 'Não informado',
-                            false);
-                    }
+            linhas.forEach(function(linha, i) {
+                var n = i + 1, t = linha[0] || '', nome = TIPO_NOME[t] || 'Estrutura';
+                function get(a, b) { return linha.slice(a - 1, b || a); }
+                function add(c, a, b, esperado, ok, encontrado) {
+                    var f = encontrado === undefined ? get(a, b) : encontrado;
+                    emitir(c, n, a === b ? String(a) : a + '–' + b, esperado, f === '' ? '(vazio)' : f, nome, ok);
                 }
-            }
-
-            var qtdMoeda = linha.substring(70, 83);
-            add('Qtde Moeda', '71–83', '0000000000000', qtdMoeda, isZeros(qtdMoeda) || qtdMoeda === '0000000000000');
-
-            var cartNum = linha.substring(83, 86);
-            if (cfg.numeroCarteira) {
-                var cExp = formatZeros(cfg.numeroCarteira, 3);
-                add('Nº Carteira', '84–86', cExp, cartNum, cartNum === cExp);
-            } else { add('Nº Carteira', '84–86', '', cartNum, false); }
-
-            var usoBanco = linha.substring(86, 107);
-            add('Uso do Banco', '87–107', 'Livre', usoBanco, true);
-
-            var codCartRaw = linha[107] || '';
-            var codCart = codCartRaw.trim();
-            var codCartExib = codCart === '' ? '(branco)' : codCart;
-            if (regraCart) {
-                var esperadoCod = regraCart.cod || '';
-                add('Cód. Carteira', '108', (esperadoCod === '' ? 'branco' : esperadoCod) + ' (' + regraCart.tipo +
-                    ')', codCartExib, codCart === esperadoCod);
-            } else if (cfg.codigoCarteira) {
-                add('Cód. Carteira', '108', cfg.codigoCarteira, codCartExib, codCart === cfg.codigoCarteira);
-            } else {
-                add('Cód. Carteira', '108', 'I/E/U/D/branco', codCartExib, codCart === '' || ['I', 'E', 'U', 'D']
-                    .indexOf(codCart) >= 0);
-            }
-
-            var ocorr = linha.substring(108, 110);
-            if (modoInstrucao && contadorDet >= 1 && contadorDet <= 6 && cfg.ocorrencia && cfg.ocorrencia[
-                    contadorDet]) {
-                var oe = formatZeros(cfg.ocorrencia[contadorDet], 2);
-                add('Ocorrência', '109–110', oe + ' (' + descOcorrencia(oe) + ')', ocorr, ocorr === oe);
-            } else if (cfg.ocorrencia && typeof cfg.ocorrencia === 'string' && cfg.ocorrencia) {
-                var ocEsp = formatZeros(cfg.ocorrencia, 2);
-                add('Ocorrência', '109–110', ocEsp + ' (' + descOcorrencia(ocEsp) + ')', ocorr, ocorr === ocEsp);
-            } else {
-                add('Ocorrência', '109–110', '', ocorr + ' (' + descOcorrencia(ocorr) + ')', false);
-            }
-
-            var seuNum = linha.substring(110, 120);
-            if (modoInstrucao && contadorDet >= 1 && contadorDet <= 6 && cfg.seuNumero && cfg.seuNumero[contadorDet]) {
-                var sne = cfg.seuNumero[contadorDet];
-                add('Seu Número', '111–120', sne, seuNum, seuNum.trim() === sne.trim() || formatZeros(seuNum.trim(),
-                    10) === formatZeros(sne.trim(), 10));
-            } else {
-                add('Seu Número', '111–120', 'Livre', seuNum, true);
-            }
-
-            var venc = linha.substring(120, 126);
-            add('Vencimento', '121–126', 'DDMMAA ou 999999', venc, isDataValida(venc) || venc === '999999');
-
-            var valBoleto = linha.substring(126, 139);
-            add('Valor', '127–139', '9(11)V9(2)', valBoleto, isNumeric(valBoleto));
-
-            var codBancoD = linha.substring(139, 142);
-            add('Cód. Banco', '140–142', '341', codBancoD, codBancoD === '341');
-
-            var agCobr = linha.substring(142, 147);
-            add('Ag. Cobradora', '143–147', '00000', agCobr, isZeros(agCobr) || isBrancosOuZeros(agCobr));
-
-            var espc = linha.substring(147, 149);
-            var especies = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '13', '15', '16', '17', '18', '33', '99'];
-            add('Espécie', '148–149', 'Código espécie', espc, especies.indexOf(espc) >= 0 || isNumeric(espc));
-
-            var aceite = linha[149] || '';
-            add('Aceite', '150', 'A/N', aceite, aceite === 'A' || aceite === 'N');
-
-            var dtEmissao = linha.substring(150, 156);
-            add('Data Emissão', '151–156', 'DDMMAA não futuro', dtEmissao, isDataValida(dtEmissao) && dataAnteriorAtual(
-                dtEmissao));
-
-            var instr1 = linha.substring(156, 158);
-            if (cfg.instrucao1) {
-                add('1ª Instrução', '157–158', formatZeros(cfg.instrucao1, 2), instr1, formatZeros(instr1, 2) ===
-                    formatZeros(cfg.instrucao1, 2));
-            } else { add('1ª Instrução', '157–158', '', instr1, false); }
-
-            var instr2 = linha.substring(158, 160);
-            var instr1Cfg = formatZeros(cfg.instrucao1 || '', 2);
-            var instr2Ok, instr2Esp;
-            if (instr1Cfg === '09' || instr1Cfg === '35' || instr1Cfg === '36' || instr1Cfg === '42' || instr1Cfg ===
-                '66' || instr1Cfg === '81' || instr1Cfg === '82' || instr1Cfg === '91') {
-                instr2Ok = isNumeric(instr2) && instr2 !== '00' && instr2.trim() !== '';
-                instr2Esp = 'Dias (instrução requer prazo)';
-            } else if (cfg.instrucao2) {
-                instr2Ok = formatZeros(instr2, 2) === formatZeros(cfg.instrucao2, 2);
-                instr2Esp = formatZeros(cfg.instrucao2, 2);
-            } else {
-                instr2Ok = false;
-                instr2Esp = '';
-            }
-            add('2ª Instrução', '159–160', instr2Esp, instr2, instr2Ok);
-
-            var mora = linha.substring(160, 173);
-            add('Juros 1 dia', '161–173', '9(11)V9(2)', mora, isNumeric(mora));
-
-            var dtDesc = linha.substring(173, 179);
-            add('Data Limite Desconto', '174–179', 'DDMMAA/000000', dtDesc, dtDesc === '000000' || isDataValida(dtDesc));
-
-            var valDesc = linha.substring(179, 192);
-            add('Valor Desconto', '180–192', '9(11)V9(2)', valDesc, isNumeric(valDesc));
-
-            var iof = linha.substring(192, 205);
-            add('IOF', '193–205', '9(11)V9(2)', iof, isNumeric(iof));
-
-            var abat = linha.substring(205, 218);
-            if (ocorr === '04') { add('Abatimento', '206–218', '> 0 (ocorr 04)', abat, isNumeric(abat) && !isZeros(
-                    abat)); } else { add('Abatimento', '206–218', '9(11)V9(2)', abat, isNumeric(abat)); }
-
-            var codInscPag = linha.substring(218, 220);
-            add('Cód. Insc. Pagador', '219–220', '01/02', codInscPag, codInscPag === '01' || codInscPag === '02');
-
-            var numInscPag = linha.substring(220, 234);
-            add('Nº Insc. Pagador', '221–234', '9(14) não zeros', numInscPag, numInscPag.length === 14 && !/^0+$/.test(
-                numInscPag));
-
-            var nomePag = normalizarTexto(linha.substring(234, 264));
-            add('Nome Pagador', '235–264', 'X(30) preenchido', nomePag, nomePag.trim().length > 0);
-
-            var br265 = linha.substring(264, 274);
-            add('Brancos', '265–274', 'Brancos', br265, isBrancos(br265));
-
-            var logr = normalizarTexto(linha.substring(274, 314));
-            add('Logradouro', '275–314', 'X(40) preenchido', logr, logr.trim().length > 0);
-
-            var bairro = normalizarTexto(linha.substring(314, 326));
-            add('Bairro', '315–326', 'X(12)', bairro, bairro.trim().length > 0);
-
-            var cep = linha.substring(326, 334);
-            add('CEP', '327–334', '9(08)', cep, isNumeric(cep) && cep.length === 8);
-
-            var cidade = normalizarTexto(linha.substring(334, 349));
-            add('Cidade', '335–349', 'X(15)', cidade, cidade.trim().length > 0);
-
-            var uf = linha.substring(349, 351);
-            add('UF', '350–351', 'UF válida', uf, isUFValida(uf));
-
-            var benFinal = normalizarTexto(linha.substring(351, 381));
-            add('Benef. Final', '352–381', 'X(30)', benFinal, true);
-
-            var br382 = linha.substring(381, 385);
-            add('Brancos', '382–385', 'Brancos', br382, isBrancos(br382));
-
-            var dtMora = linha.substring(385, 391);
-            add('Data Mora', '386–391', 'DDMMAA/000000', dtMora, dtMora === '000000' || isDataValida(dtMora));
-
-            var prazo = linha.substring(391, 393);
-            add('Prazo', '392–393', '9(02)', prazo, isNumeric(prazo) || isBrancosOuZeros(prazo));
-
-            var br394 = linha[393] || '';
-            add('Brancos', '394', 'Branco', br394, br394 === ' ' || br394 === '');
-
-            var seq = linha.substring(394, 400);
-            add('Nº Sequencial', '395–400', padLeft(String(numLinha), 6), seq, seq === padLeft(String(numLinha), 6));
-
-            return { validacoes: res, ocorrencia: ocorr };
-        }
-
-        // ===== TIPO 2,3,4,5,9 =====
-        function validarDetalheMulta(linha, numLinha, lastOcorrencia) {
-            var res = [];
-
-            function add(c, p, e, f, ok) { res.push(mkV(c, numLinha, p, e, f, 'Multa (Tipo 2)', ok)); }
-            if (linha.length !== 400) res.push(mkV('Comprimento', numLinha, 'Toda linha', '400', linha.length, 'Multa (Tipo 2)',
-                false));
-            add('Tipo Registro', '1', '2', linha[0] || '', (linha[0] || '') === '2');
-
-            if (lastOcorrencia && (lastOcorrencia === '01' || lastOcorrencia === '49')) {
-                add('Ocorrência do Tipo 1', 'Registro anterior', '01 ou 49', lastOcorrencia, true);
-            } else {
-                add('Ocorrência do Tipo 1', 'Registro anterior', '01 ou 49', lastOcorrencia || '(sem tipo 1)', false);
-            }
-
-            var codM = linha[1] || '';
-            add('Cód. Multa', '2', '0/1/2', codM, codM === '0' || codM === '1' || codM === '2');
-            var dtM = linha.substring(2, 10);
-            add('Data Multa', '3–10', 'DDMMAAAA', dtM, isNumeric(dtM) && dtM.length === 8);
-            var vM = linha.substring(10, 23);
-            add('Valor/Percentual', '11–23', '9(11)V9(2)', vM, isNumeric(vM));
-            var br24 = linha.substring(23, 394);
-            var ok = true;
-            for (var i = 0; i < br24.length; i++) { if (br24[i] !== ' ' && br24[i] !== '0') { ok = false; break; } }
-            add('Brancos', '24–394', 'Brancos/zeros', ok ? 'OK' : 'inválido', ok);
-            var seq = linha.substring(394, 400);
-            add('Nº Sequencial', '395–400', padLeft(String(numLinha), 6), seq, seq === padLeft(String(numLinha), 6));
-            return res;
-        }
-
-        function validarDetalheBolecode(linha, numLinha) {
-            var res = [];
-
-            function add(c, p, e, f, ok) { res.push(mkV(c, numLinha, p, e, f, 'BoleCode (Tipo 3)', ok)); }
-            if (linha.length !== 400) res.push(mkV('Comprimento', numLinha, 'Toda linha', '400', linha.length,
-                'BoleCode (Tipo 3)', false));
-            add('Tipo', '1', '3', linha[0] || '', (linha[0] || '') === '3');
-            add('Chave Pix', '2–78', 'X(77)', linha.substring(1, 78), true);
-            add('ID Location', '79–142', '9(64)', linha.substring(78, 142), true);
-            var t = linha.substring(142, 144);
-            add('Tipo QR Code', '143–144', '01/02', t, t === '01' || t === '02' || t.trim() === '');
-            var seq = linha.substring(394, 400);
-            add('Nº Sequencial', '395–400', padLeft(String(numLinha), 6), seq, seq === padLeft(String(numLinha), 6));
-            return res;
-        }
-
-        function validarDetalheRateio(linha, numLinha) {
-            var res = [];
-
-            function add(c, p, e, f, ok) { res.push(mkV(c, numLinha, p, e, f, 'Rateio (Tipo 4)', ok)); }
-            if (linha.length !== 400) res.push(mkV('Comprimento', numLinha, 'Toda linha', '400', linha.length,
-                'Rateio (Tipo 4)', false));
-            add('Tipo', '1', '4', linha[0] || '', (linha[0] || '') === '4');
-            var ci = linha.substring(1, 3);
-            add('Cód. Inscrição', '2–3', '01/02', ci, ci === '01' || ci === '02');
-            add('Carteira', '30–32', '3 dig', linha.substring(29, 32), isNumeric(linha.substring(29, 32)));
-            add('Nosso Número', '33–40', '8 dig', linha.substring(32, 40), isNumeric(linha.substring(32, 40)));
-            var tv = linha[393] || '';
-            add('Tipo Valor', '394', '1/2/3/4', tv, tv === '1' || tv === '2' || tv === '3' || tv === '4');
-            var seq = linha.substring(394, 400);
-            add('Nº Sequencial', '395–400', padLeft(String(numLinha), 6), seq, seq === padLeft(String(numLinha), 6));
-            return res;
-        }
-
-        function validarDetalheEmail(linha, numLinha) {
-            var res = [];
-
-            function add(c, p, e, f, ok) { res.push(mkV(c, numLinha, p, e, f, 'E-mail (Tipo 5)', ok)); }
-            if (linha.length !== 400) res.push(mkV('Comprimento', numLinha, 'Toda linha', '400', linha.length,
-                'E-mail (Tipo 5)', false));
-            add('Tipo', '1', '5', linha[0] || '', (linha[0] || '') === '5');
-            add('E-mail', '2–121', 'X(120)', linha.substring(1, 121), true);
-            var seq = linha.substring(394, 400);
-            add('Nº Sequencial', '395–400', padLeft(String(numLinha), 6), seq, seq === padLeft(String(numLinha), 6));
-            return res;
-        }
-
-        function validarTrailer(linha, numLinha) {
-            var res = [];
-
-            function add(c, p, e, f, ok) { res.push(mkV(c, numLinha, p, e, f, 'Trailer', ok)); }
-            if (linha.length !== 400) res.push(mkV('Comprimento', numLinha, 'Toda linha', '400', linha.length, 'Trailer',
-                false));
-            add('Tipo', '1', '9', linha[0] || '', (linha[0] || '') === '9');
-            var br = linha.substring(1, 394);
-            var ok = true;
-            for (var i = 0; i < br.length; i++) { if (br[i] !== ' ') { ok = false; break; } }
-            add('Brancos', '2–394', 'Brancos', ok ? 'OK' : 'inválido', ok);
-            var seq = linha.substring(394, 400);
-            add('Nº Sequencial', '395–400', padLeft(String(numLinha), 6), seq, seq === padLeft(String(numLinha), 6));
-            return res;
-        }
-
-        function validarParametros(cfg) {
-            var res = [];
-            if (cfg.faixaInicial && cfg.faixaFinal && isNumeric(cfg.faixaInicial) && isNumeric(cfg.faixaFinal) && parseInt(
-                    cfg.faixaInicial, 10) > parseInt(cfg.faixaFinal, 10)) {
-                res.push(mkV('Faixa', 0, 'Parâmetros', 'Inicial ≤ Final', cfg.faixaInicial + ' > ' + cfg.faixaFinal,
-                    'Parâmetro', false));
-            }
-            return res;
-        }
-
-        function validarArquivoCompleto(texto, cfg, modoInstrucao) {
-            var linhas = texto.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').filter(function(l) { return l
-                    .length > 0; });
-            var validacoes = validarParametros(cfg);
-            var temHeader = false,
-                temTrailer = false,
-                contadorDet = 0;
-            var lastOcorrencia = null;
-            for (var i = 0; i < linhas.length; i++) {
-                var linha = linhas[i];
-                if (linha.length < 400) linha = linha.padEnd(400, ' ');
-                var numLinha = i + 1,
-                    tipo = linha[0] || '',
-                    arr;
-                if (tipo === '0') { temHeader = true;
-                    arr = validarHeader(linha, numLinha, cfg); } else if (tipo === '1') { contadorDet++;
-                    var det = validarDetalhe(linha, numLinha, cfg, 'Detalhe Obrigatório', contadorDet, modoInstrucao,
-                        lastOcorrencia);
-                    arr = det.validacoes;
-                    lastOcorrencia = det.ocorrencia;
-                } else if (tipo === '2') {
-                    arr = validarDetalheMulta(linha, numLinha, lastOcorrencia);
-                } else if (tipo === '3') { arr = validarDetalheBolecode(linha, numLinha); } else if (tipo === '4') { arr =
-                        validarDetalheRateio(linha, numLinha); } else if (tipo === '5') { arr = validarDetalheEmail(linha,
-                        numLinha); } else if (tipo === '9') { temTrailer = true;
-                    arr = validarTrailer(linha, numLinha); } else { arr = [mkV('Tipo Desconhecido', numLinha, '1',
-                        '0,1,2,3,4,5,9', escH(tipo || '(vazio)'), 'Geral', false)]; }
-                for (var j = 0; j < arr.length; j++) validacoes.push(arr[j]);
-            }
-            if (!temHeader) validacoes.push(mkV('Header Ausente', 0, 'Arquivo', 'Presente', 'Ausente', 'Estrutura',
-                false));
-            if (!temTrailer) validacoes.push(mkV('Trailer Ausente', 0, 'Arquivo', 'Presente', 'Ausente', 'Estrutura',
-                false));
-            return { validacoes: validacoes, numLinhas: linhas.length };
+                function fix(c, a, b, e, nota) { add(c, a, b, e + (nota ? ' (' + nota + ')' : ''), get(a, b) === e); }
+                function br(a, b) { add('Brancos', a, b, 'Somente espaços', isBrancos(get(a, b))); }
+                function num(c, a, b, req) { var s = get(a, b); add(c, a, b, req ? 'Dígitos, valor diferente de zero' : 'Somente dígitos', isNumeric(s) && (!req || !isZeros(s))); }
+                function txt(c, a, b, req) { var s = get(a, b); add(c, a, b, 'Texto alinhado à esquerda, sem acentos ou caracteres de controle' + (req ? '; obrigatório' : ''), textoCNAB(s) && (!req || !isBrancos(s))); }
+                function data(c, a, b, op, livre) { var s = get(a, b); add(c, a, b, 'DDMMAA válido' + (op ? ' ou 000000' : '') + (livre ? ' ou 999999 (nota 7)' : ''), dataOrdenavel(s) || (op && s === '000000') || (livre && s === '999999')); }
+                function param(c, a, b, esperado, tipo) {
+                    if (!esperado) return;
+                    var obtido = get(a, b), e = esperado;
+                    if (tipo === 'dig') e = formatZeros(e, b - a + 1);
+                    if (tipo === 'texto') { e = normalizarTexto(e).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase(); obtido = normalizarTexto(obtido).toUpperCase(); }
+                    add(c + ' (parâmetro)', a, b, e, obtido === e);
+                }
+                function doc(c, a, b, tipo, opc) {
+                    var s = get(a, b);
+                    add(c, a, b, (opc ? 'Zeros se ausente; ' : '') + 'CPF/CNPJ numérico compatível com o código, com dígitos verificadores válidos', (opc && tipo === '00' && isZeros(s)) || (['01','02','03','04'].includes(tipo) && docValido(s, tipo === '01' || tipo === '03')));
+                }
+                function conta(a, b, d, cruzar) {
+                    var ag = get(a, a+3), cc = get(b, b+4), dv = get(d), exp = isNumeric(ag+cc) ? modulo10(ag+cc) : null;
+                    num('Agência', a, a+3, true); num('Conta', b, b+4, true);
+                    add('DAC agência/conta', d, d, exp === null ? 'Dígito numérico; depende de agência e conta válidas' : exp + ' (módulo 10 da agência + conta)', exp !== null && dv === exp);
+                    param('Agência', a, a+3, cfg.agencia, 'dig'); param('Conta', b, b+4, cfg.contaCliente, 'dig'); param('DAC', d, d, cfg.dacConta);
+                    if (cruzar && header) {
+                        add('Agência do header', a, a+3, header.ag, ag === header.ag);
+                        add('Conta do header', b, b+4, header.cc, cc === header.cc);
+                        add('DAC do header', d, d, header.dv, dv === header.dv);
+                    }
+                    return {ag:ag, cc:cc, dv:dv};
+                }
+                var bytes = utf8 && /[^\x00-\x7f]/.test(linha) ? encoder.encode(linha).length : linha.length;
+                if (bytes !== 400 || linha.length !== 400) {
+                    estrutura('Comprimento do registro', n, '1–400', '400 bytes, sem contar a quebra de linha; um byte por posição', bytes + ' bytes' + (linha[0] === '\uFEFF' ? ' (BOM no início)' : ''), false);
+                }
+                var bemFormada = bytes === 400 && linha.length === 400;
+                if (!linha) { fecharBoleto(); estrutura('Linha vazia', n, 'Arquivo', 'Um registro por linha', 'Vazia', false); return; }
+                if (bemFormada && /[^\x20-\x7E]/.test(linha)) {
+                    var pos = linha.search(/[^\x20-\x7E]/) + 1;
+                    estrutura('Caractere fora do padrão', n, String(pos), 'Sem acentos ou caracteres de controle (§2.2)', 'U+' + linha.charCodeAt(pos-1).toString(16).toUpperCase().padStart(4,'0'), false);
+                }
+                if (nTrailer && t !== '9') estrutura('Após trailer', n, '1', 'Nenhum registro após o trailer', t, false);
+                if (t === '0') {
+                    fecharBoleto(); nHeader++;
+                    if (n !== 1 || nHeader > 1) estrutura('Posição do header', n, '1', 'Um único header na primeira linha', 'Header na linha ' + n, false);
+                } else if (t === '9') {
+                    fecharBoleto(); nTrailer++;
+                    if (n !== linhas.length || nTrailer > 1) estrutura('Posição do trailer', n, '1', 'Um único trailer na última linha', 'Trailer na linha ' + n, false);
+                } else if (t === '1') {
+                    fecharBoleto(); nDetalhe++;
+                }
+                if (!bemFormada) { if (t !== '0' && t !== '9') fecharBoleto(); return; }
+                fix('Sequencial do registro', 395, 400, padLeft(n, 6), 'número da linha física');
+                if (t === '0') {
+                    fix('Operação', 2, 2, '1'); fix('Literal de remessa', 3, 9, 'REMESSA');
+                    fix('Código do serviço', 10, 11, '01'); fix('Literal do serviço', 12, 26, 'COBRANCA'.padEnd(15));
+                    var dadosConta = conta(27, 33, 38, false);
+                    if (n === 1) header = dadosConta;
+                    fix('Zeros', 31, 32, '00'); br(39, 46); txt('Nome da empresa', 47, 76, true);
+                    param('Razão social', 47, 76, cfg.razaoSocial, 'texto'); fix('Código do banco', 77, 79, '341');
+                    fix('Nome do banco', 80, 94, 'BANCO ITAU SA'.padEnd(15)); data('Data de geração', 95, 100); br(101, 394);
+                } else if (t === '1') {
+                    var oc = get(109, 110), cart = get(84, 86), ccod = get(108), nn = get(63, 70), ci = get(2,3);
+                    var regra = carteiraOficial(cart), entrada = oc === '01' || oc === '71';
+                    var ehEscrituralInicial = entrada && regra && regra.tipo === 'E';
+                    var podeIdentificar = ['01','02','03','04'].includes(ci), dConta = conta(18, 24, 29, true);
+                    atual = {cont: {}, t: 1, n:n, oc:oc, cart:cart, nn:nn, ci:ci, doc:get(4,17), ag:dConta.ag, cc:dConta.cc, dv:dConta.dv,
+                        venc: get(121,126), emi:get(151,156), valor:Number(get(127,139)), especie:get(148,149),
+                        desconto:Number(get(180,192)), abat:Number(get(206,218)), totalRateio:0, tipoRateio:null};
+                    add('Código de ocorrência',109,110,'Ocorrência da remessa (nota 6; 34 apenas para espécie 18, nota 10)', Object.hasOwn(OCORRENCIAS, oc) || (oc === '34' && (atual.especie === '18' || atual.especie === '  ')), oc + ' · ' + descOcorrencia(oc));
+                    param('Ocorrência',109,110,modoInstrucao ? (Array.isArray(cfg.ocorrencia) && cfg.ocorrencia[nDetalhe]) : cfg.ocorrencia,'dig');
+                    add('Tipo de inscrição',2,3,entrada ? '01–04 (nota 1)' : '00 se não informado, senão 01–04 (notas 1 e 6)', podeIdentificar || (!entrada && ci === '00'));
+                    if (podeIdentificar || ci === '00') doc('CPF/CNPJ do beneficiário',4,17,ci,!entrada);
+                    if (podeIdentificar) param('CPF/CNPJ',4,17,cfg.numeroInscricao,'dig');
+                    fix('Zeros',22,23,'00'); br(30,33);
+                    var aleg = get(34,37);
+                    if (oc === '35' || oc === '38') add('Instrução/alegação cancelada',34,37,oc === '35' ? '1156, 2261 ou 2196 (notas 6G e 11G)' : 'Código de alegação da nota 20, tabela 6', (oc === '35' ? CANCELAMENTOS : ALEGACOES).has(aleg));
+                    else fix('Instrução/alegação cancelada',34,37,'0000','nota 27');
+                    txt('Uso da empresa',38,62,oc === '07');
+                    if (ehEscrituralInicial) fix('Nosso Número',63,70,'00000000','entrada escritural, nota 3');
+                    else {
+                        num('Nosso Número',63,70,true);
+                        if (modoInstrucao && cfg.nossoNumero) param('Nosso Número',63,70,cfg.nossoNumero[nDetalhe],'dig');
+                        if (faixaOk && f0 && f1) add('Faixa do Nosso Número',63,70,formatZeros(f0,8) + ' a ' + formatZeros(f1,8), isNumeric(nn) && Number(nn) >= Number(f0) && Number(nn) <= Number(f1));
+                        if (entrada && isNumeric(nn) && !isZeros(nn)) {
+                            var id = dConta.ag + dConta.cc + cart + nn;
+                            if (nnEntrada.has(id)) add('Nosso Número duplicado',63,70,'Não repetir o mesmo boleto em nova entrada (nota 3)',false);
+                            nnEntrada.add(id);
+                        }
+                    }
+                    if (cart === '147' || cart === '150' || !regra) num('Quantidade de moeda variável',71,83,false);
+                    else fix('Quantidade de moeda (real)',71,83,'0000000000000','nota 4');
+                    num('Número da carteira',84,86,true); param('Carteira',84,86,cfg.numeroCarteira,'dig');
+                    txt('Uso do banco / duplicata ou fatura',87,107,false);
+                    if (regra && regra.cod !== null) fix('Código da carteira',108,108,regra.cod || ' ','nota 5');
+                    else add('Código da carteira',108,108,'I, E, U, D ou branco; confirmar com o Itaú se a carteira não consta na nota 5',['I','E','U','D',' '].includes(ccod));
+                    param('Código da carteira',108,108,cfg.codigoCarteira);
+                    txt('Seu Número (documento)',111,120,oc === '08');
+                    if (modoInstrucao && cfg.seuNumero && cfg.seuNumero[nDetalhe]) {
+                        var sn = get(111,120).trimEnd(), se = cfg.seuNumero[nDetalhe];
+                        add('Seu Número (parâmetro)',111,120,se,sn === se || (isNumeric(sn) && isNumeric(se) && formatZeros(sn,10) === formatZeros(se,10)));
+                    }
+                    data('Vencimento',121,126,!entrada && oc !== '06' && oc !== '37',true);
+                    num('Valor nominal',127,139,entrada || INSTR_COM_VALOR.has(oc));
+                    add('Código do banco',140,142,entrada ? '341' : '341 ou 000 (campo não obrigatório na instrução)',get(140,142) === '341' || (!entrada && get(140,142) === '000'));
+                    fix('Agência cobradora',143,147,'00000','nota 9');
+                    add('Espécie do título',148,149,'Código da nota 10' + (entrada ? '' : ' ou brancos/00 se não utilizado'),ESPECIES.has(atual.especie) || (!entrada && ['  ','00'].includes(atual.especie)));
+                    if (atual.especie === '18') add('Ocorrência de boleto proposta',109,110,'01, 02, 34, 04, 06 ou 31 (nota 10)',['01','02','34','04','06','31'].includes(oc));
+                    add('Aceite',150,150,entrada ? 'A ou N' : 'A, N ou branco se não utilizado',['A','N'].includes(get(150)) || (!entrada && get(150) === ' '));
+                    data('Data de emissão',151,156,!entrada,false);
+                    var ins = [get(157,158),get(159,160)];
+                    ins.forEach(function(v, k) {
+                        var pos = 157+2*k;
+                        add((k+1) + 'ª instrução de cobrança',pos,pos+1,'Código da nota 11, 00 ou brancos quando não utilizado',INSTRUCOES.has(v) || v === '  ');
+                        if (entrada || v !== '  ') {
+                            var p = cfg['instrucao'+(k+1)];
+                            if (p) add((k+1) + 'ª instrução (parâmetro)',pos,pos+1,formatZeros(p,2),v === formatZeros(p,2) || (v === '  ' && formatZeros(p,2) === '00'));
+                        }
+                    });
+                    if (ins.includes('66') && ins.some(function(v) {return INSTR_PROTESTO.has(v);})) add('Protesto e negativação',157,160,'Não enviar as duas instruções no mesmo boleto (nota 11A/K)',false);
+                    num('Juros de um dia',161,173,ins.includes('44'));
+                    data('Data limite do desconto',174,179,true,false);
+                    num('Desconto',180,192,ins.includes('30'));
+                    if (entrada && atual.valor > 0 && atual.desconto * 10 > atual.valor * 9) add('Limite de desconto',180,192,'Até 90% do valor nominal na entrada (nota 13)',false);
+                    num('IOF',193,205,false);
+                    num('Abatimento',206,218,oc === '04' || oc === '05' || ins.includes('33'));
+                    var cp = get(219,220);
+                    add('Tipo de inscrição do pagador',219,220,entrada ? '01 (CPF) ou 02 (CNPJ)' : '00 se ausente, senão 01 ou 02',['01','02'].includes(cp) || (!entrada && cp === '00'));
+                    if (['00','01','02'].includes(cp)) doc('CPF/CNPJ do pagador',221,234,cp,!entrada);
+                    txt('Nome do pagador',235,274,entrada); // nota 15 permite agrupar nome e posições 265–274.
+                    txt('Logradouro',275,314,entrada); txt('Bairro',315,326,false);
+                    num('CEP do pagador',327,334,entrada); txt('Cidade do pagador',335,349,entrada);
+                    add('UF do pagador',350,351,entrada ? 'UF brasileira' : 'UF brasileira ou brancos',isUFValida(get(350,351)) || (!entrada && get(350,351) === '  '));
+                    var msg40 = ins.includes('94'), msg30 = ins.includes('93');
+                    var extras = !msg40 && !msg30 && get(352,353) === '  ' && /^\d{38}$/.test(get(354,391));
+                    if (msg40) { txt('Mensagem de 40 posições',352,391,true); num('Prazo',392,393,false); fix('Brancos',394,394,' '); }
+                    else if (extras) {
+                        data('Data do 2º desconto',354,359,true,false); num('Valor do 2º desconto',360,372,false);
+                        data('Data do 3º desconto',373,378,true,false); num('Valor do 3º desconto',379,391,false); br(392,394);
+                    } else {
+                        txt(msg30 ? 'Mensagem de 30 posições' : 'Nome do beneficiário final',352,381,msg30);
+                        br(382,385); data('Data de mora',386,391,!ins.includes('44'),false); num('Prazo em dias (notas 6C e 11A)',392,393,false); fix('Brancos',394,394,' ');
+                    }
+                    if (oc === '71') {
+                        add('Carteira para BoleCode',84,86,'109 ou 175 (§3.1, tipo 3)',['109','175'].includes(cart));
+                        add('Limite de valor BoleCode',127,139,'Até R$ 10.000.000,00 (§3.1, tipo 3)',atual.valor <= 1000000000);
+                        add('Espécie para BoleCode',148,149,'Não usar 33 (boleto aporte; §3.1)',atual.especie !== '33');
+                    }
+                } else if (['2','3','4','5'].includes(t)) {
+                    var qtd = atual ? (atual.cont[t] || 0) + 1 : 1;
+                    add('Vínculo com registro tipo 1',1,1,'Complemento após o tipo 1 do mesmo boleto',!!atual,atual ? 'Tipo 1 na linha ' + atual.n : 'Sem tipo 1');
+                    if (atual) {
+                        add('Ordem dos complementos',1,1,'Tipos 2, 3, 4, 5 na ordem lógica',Number(t) >= atual.t);
+                        add('Quantidade de complementos',1,1,t === '4' ? 'Até 3 registros tipo 4 por boleto' : 'Até um registro tipo ' + t + ' por boleto',qtd <= (t === '4' ? 3 : 1),qtd);
+                        atual.cont[t] = qtd; atual.t = Number(t);
+                    }
+                    if (t === '2') {
+                        var multa = get(2), dm = get(3,10), vm = get(11,23);
+                        var cancela = multa === '0' || (atual && atual.oc === '49' && (isZeros(dm) || isZeros(vm)));
+                        add('Ocorrência que permite multa',1,1,'01 ou 49 no tipo 1 (§3.1)',!!atual && ['01','49'].includes(atual.oc),atual ? atual.oc : 'Ausente');
+                        add('Código de multa',2,2,'0 = sem multa, 1 = reais, 2 = porcentagem (nota 35)',['0','1','2'].includes(multa));
+                        var menor = atual ? venceBoleto(atual.venc,atual.emi) : 0;
+                        add('Data de início da multa',3,10,'DDMMAAAA válida; não anterior ao vencimento; zeros no cancelamento (notas 6B e 36)',(cancela && isZeros(dm)) || (dataOrdenavel(dm) && (cancela || !menor || dataOrdenavel(dm) >= menor)));
+                        num('Valor/percentual da multa',11,23,!cancela);
+                        if (!cancela && multa === '2') add('Limite percentual da multa',11,23,'Menor que 100,00% (nota 37)',Number(vm) < 10000);
+                        if (!cancela && multa === '1' && atual && atual.valor > 0) add('Limite da multa em reais',11,23,'Inferior ao valor nominal do boleto (nota 37)',Number(vm) < atual.valor);
+                        br(24,394);
+                    } else if (t === '3') {
+                        add('Ocorrência que permite BoleCode',1,1,'71 no tipo 1 (§3.1)',!!atual && atual.oc === '71',atual ? atual.oc : 'Ausente');
+                        var pix = get(2,78), loc = get(79,142), qr = get(143,144);
+                        add('Chave Pix',2,78,'Em branco, CNPJ, celular internacional, e-mail ou chave aleatória (nota 38); não consulta o DICT',pix[0] !== ' ' ? chavePixFormato(pix) : isBrancos(pix));
+                        add('ID Location',79,142,'64 dígitos ou brancos quando não informado (nota 39)',isNumeric(loc) || isBrancos(loc));
+                        // Qualquer conteúdo não 01/02 resulta em COB; não é rejeição segundo a nota 42.
+                        add('Tipo de QR Code efetivo',143,144,'01 = COB, 02 = COBV; outros valores usam COB (nota 42)',true,(qr === '02' ? 'COBV' : 'COB') + ' · ' + (qr.trim() || '(brancos)'));
+                        br(145,394);
+                    } else if (t === '4') {
+                        var cr = get(2,3), c4 = conta(18,24,29,true), cart4 = get(30,32), nn4 = get(33,40), tv = get(394);
+                        add('Rateio e BoleCode',1,1,'Não combinar rateio com ocorrência 71 (§3.1)',!atual || (atual.oc !== '71' && !atual.cont[3]));
+                        add('Código de inscrição',2,3,'01–04 (nota 1)',['01','02','03','04'].includes(cr));
+                        doc('CPF/CNPJ do beneficiário',4,17,cr,false); fix('Zeros',22,23,'00');
+                        num('Carteira',30,32,true); num('Nosso Número',33,40,false);
+                        if (atual) {
+                            add('Agência/conta e DAC do tipo 1',18,29,atual.ag + '/' + atual.cc + '-' + atual.dv,c4.ag===atual.ag && c4.cc===atual.cc && c4.dv===atual.dv,c4.ag+'/'+c4.cc+'-'+c4.dv);
+                            add('Carteira/Nosso Número do tipo 1',30,40,atual.cart + '/' + atual.nn,cart4===atual.cart && nn4===atual.nn,cart4+'/'+nn4);
+                            add('Tipo/inscrição do tipo 1',2,17,atual.ci + '/' + atual.doc,cr===atual.ci && get(4,17)===atual.doc);
+                            add('Desconto/abatimento e rateio',1,1,'Não admite desconto ou abatimento (§3.1)',!atual.desconto && !atual.abat);
+                        }
+                        if (isNumeric(c4.ag+c4.cc+cart4+nn4)) {
+                            var nnBase = ['126','131','146','150','168'].includes(cart4) ? '' : c4.ag+c4.cc;
+                            fix('DAC do Nosso Número',41,41,modulo10(nnBase+cart4+nn4),'Anexo 4');
+                        } else num('DAC do Nosso Número',41,41,false);
+                        fix('Sequência do rateio no boleto',42,43,padLeft(qtd,2));
+                        add('Tipo de valor do rateio',394,394,'1–4 (nota 32)',['1','2','3','4'].includes(tv));
+                        if (atual) {
+                            if (atual.tipoRateio) add('Tipo de valor entre rateios',394,394,atual.tipoRateio,tv === atual.tipoRateio);
+                            else atual.tipoRateio = tv;
+                        }
+                        var total = 0, usados = 0;
+                        for (var j = 0; j < 14; j++) {
+                            var a = 44+j*25, ag = get(a,a+3), ct = get(a+4,a+10), dv = get(a+11), vr = get(a+12,a+24);
+                            if (isZeros(ag+ct+dv+vr)) continue;
+                            usados++;
+                            var nomeConta = ag + ct;
+                            num('Agência de crédito ' + (j+1),a,a+3,true); num('Conta de crédito ' + (j+1),a+4,a+10,true);
+                            if (isNumeric(nomeConta)) fix('DAC de crédito ' + (j+1),a+11,a+11,modulo10(nomeConta),'módulo 10 da agência + conta');
+                            else num('DAC de crédito ' + (j+1),a+11,a+11,false);
+                            num('Valor de crédito ' + (j+1),a+12,a+24,true);
+                            if (isNumeric(vr)) total += Number(vr);
+                            if (atual && isNumeric(nomeConta)) {
+                                add('Conta de rateio diferente da conta do beneficiário',a,a+10,'Não usar a própria conta do beneficiário (§3.1)',ag !== atual.ag || Number(ct) !== Number(atual.cc));
+                            }
+                        }
+                        add('Contas preenchidas',44,393,'Ao menos uma conta de crédito; posições não usadas com zeros',usados > 0,String(usados));
+                        if (atual) atual.totalRateio += total;
+                        if (atual) {
+                            atual.qtdContas = (atual.qtdContas || 0) + usados;
+                            add('Limite de contas de rateio',44,393,'Até 28 contas por boleto (§3.1)',atual.qtdContas <= 28,atual.qtdContas);
+                        }
+                        var percent = tv === '1' || tv === '3', soma = atual ? atual.totalRateio : total;
+                        if (percent || (atual && atual.valor > 0)) add('Soma do rateio',44,393,percent ? 'Até 100,000% (nota 32)' : 'Não exceder o valor nominal do boleto (§3.1)',soma <= (percent ? 100000 : atual.valor),percent ? (soma/1000).toFixed(3)+'%' : 'R$ '+(soma/100).toFixed(2));
+                    } else if (t === '5') {
+                        var mail = get(2,121), cb = get(122,123), bf = cb === '01' || cb === '02';
+                        add('E-mail do pagador',2,121,'Endereço válido alinhado à esquerda, ou brancos (nota 29)',isBrancos(mail) || (mail[0] !== ' ' && emailFormato(mail.trimEnd())));
+                        if (!isBrancos(mail) && atual) {
+                            add('Carteira/operação para envio de e-mail',2,121,'Carteira escritural, sem BoleCode nem boleto proposta (notas 10 e 29)',atual.oc !== '71' && !atual.cont[3] && atual.especie !== '18' && !!carteiraOficial(atual.cart) && carteiraOficial(atual.cart).tipo === 'E',atual.cart + ' / ocorrência ' + atual.oc);
+                        }
+                        add('Inscrição do beneficiário final',122,123,'00 sem beneficiário, 01 CPF, 02 CNPJ (nota 30)',cb === '00' || bf);
+                        if (cb === '00' || bf) doc('CPF/CNPJ do beneficiário final',124,137,cb,true);
+                        if (atual && ['03','04'].includes(atual.ci)) add('Tipo de inscrição do beneficiário final',122,123,atual.ci === '03' ? '01 (CPF, tipo 1 = 03)' : '02 (CNPJ, tipo 1 = 04)',cb === (atual.ci === '03' ? '01' : '02'));
+                        txt('Logradouro do beneficiário final',138,177,bf); txt('Bairro do beneficiário final',178,189,false);
+                        num('CEP do beneficiário final',190,197,bf); txt('Cidade do beneficiário final',198,212,bf);
+                        add('UF do beneficiário final',213,214,bf ? 'UF brasileira' : 'Brancos quando não há beneficiário final',bf ? isUFValida(get(213,214)) : isBrancos(get(213,214)));
+                        if (!bf && cb === '00') { br(138,189); fix('CEP sem beneficiário final',190,197,'00000000'); br(198,212); }
+                        if (atual) add('Finalidade do registro tipo 5',2,214,'E-mail ou identificação do beneficiário final (§3.1)',!isBrancos(mail) || bf,'E-mail ' + (isBrancos(mail) ? 'ausente' : 'presente') + '; inscrição ' + cb);
+                        br(215,394);
+                    }
+                } else if (t === '9') br(2,394);
+                else {
+                    fecharBoleto();
+                    estrutura('Tipo de registro não suportado',n,'1',t === '6' ? 'Tipo 6 pertence ao arquivo separado de emissão do Anexo A, não à remessa padrão da seção 3.1' : '0, 1, 2, 3, 4, 5 ou 9 (§3.1)',t,false);
+                }
+            });
+            fecharBoleto();
+            if (!nHeader) estrutura('Header ausente',0,'Arquivo','Registro tipo 0 na primeira linha','Ausente',false);
+            if (!nDetalhe) estrutura('Detalhe obrigatório ausente',0,'Arquivo','Ao menos um registro tipo 1','Ausente',false);
+            if (!nTrailer) estrutura('Trailer ausente',0,'Arquivo','Registro tipo 9 na última linha','Ausente',false);
+            return {validacoes: validacoes, numLinhas: linhas.length};
         }
 
         // ============= RENDER =============
@@ -2527,6 +2425,7 @@ body{color:var(--text)}
             st.currentPage = 1;
             st.rawText = '';
             st.fileObj = null;
+            st.fileRevision = (st.fileRevision || 0) + 1;
             document.getElementById(aba + '_summarySection').classList.add('hidden');
             document.getElementById(aba + '_resultsSection').classList.add('hidden');
             document.getElementById(aba + '_emailSection').classList.add('hidden');
@@ -2597,8 +2496,8 @@ body{color:var(--text)}
 
         function validarArquivo(aba) {
             var st = state[aba];
-            if (!st || !st.rawText) { showToast('Selecione um arquivo primeiro', 'warn'); return; }
-            var cfg = getConfig(aba);
+            if (!st || !st.fileObj) { showToast('Selecione um arquivo primeiro', 'warn'); return; }
+            var cfg = getConfig(aba), revisao = st.fileRevision;
             var pw = document.getElementById(aba + '_progressWrap'),
                 pf = document.getElementById(aba + '_progressFill'),
                 pl = document.getElementById(aba + '_progressLabel');
@@ -2613,7 +2512,8 @@ body{color:var(--text)}
                 pl.textContent = 'Analisando arquivo…';
                 setTimeout(function() {
                     try {
-                        var r = validarArquivoCompleto(st.rawText, cfg, modoInstrucao);
+                        if (st.fileRevision !== revisao) { pw.style.display = 'none'; return; }
+                        var r = validarArquivoCompleto(st.rawText, cfg, modoInstrucao, st.encoding);
                         st.allValidations = r.validacoes;
                         st.currentPage = 1;
                         var ok = st.allValidations.filter(function(x) { return x.status; }).length;
@@ -2622,9 +2522,9 @@ body{color:var(--text)}
                         pl.textContent = 'Concluído!';
                         showSummary(aba, r.numLinhas);
                         renderTable(aba);
-                        addLog('Validação OK', (aba === 'r' ? 'Entrada' : 'Instrução') + ' — OK:' + ok +
+                        addLog(err ? 'Validação com erros' : 'Validação sem erros locais', (aba === 'r' ? 'Entrada' : 'Instrução') + ' — OK:' + ok +
                             ' | Erros:' + err);
-                        showToast(err === 0 ? '✅ Sem erros!' : '⚠️ ' + err + ' erro(s)', err === 0 ? 'success' :
+                        showToast(err === 0 ? 'Nenhum erro local detectado' : '⚠️ ' + err + ' erro(s)', err === 0 ? 'success' :
                             'warn');
                         if (err > 0) {
                             document.getElementById(aba + '_emailSection').classList.remove('hidden');
@@ -2651,7 +2551,7 @@ body{color:var(--text)}
             st.filteredValidations.forEach(function(x) {
                 rows.push([x.tipoRegistro, x.linhaArquivo, x.posicao, x.campo, x.valorEsperado, x.valorEncontrado,
                     x.status ? 'OK' : 'ERRO'
-                ].map(function(v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(','));
+                ].map(celulaCSV).join(','));
             });
             var blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8' });
             var a = document.createElement('a');
@@ -2669,7 +2569,7 @@ body{color:var(--text)}
             var erros = st.allValidations.filter(function(x) { return !x.status; });
             var txt = document.getElementById(aba + '_emailTexto');
             if (erros.length === 0) {
-                txt.textContent = '✅ Nenhum erro. Arquivo OK.';
+                txt.textContent = 'Nenhum erro local detectado. A homologação do banco é separada.';
                 return;
             }
             var linhas = [];
@@ -2822,7 +2722,7 @@ body{color:var(--text)}
             if (!val) { span.textContent = '—';
                 span.className = 'ocorr-desc'; return; }
             var cod = val.length === 1 ? '0' + val : val;
-            if (OCORRENCIAS[cod]) { span.textContent = cod + ' — ' + OCORRENCIAS[cod];
+            if (OCORRENCIAS[cod] || cod === '34') { span.textContent = cod + ' · ' + descOcorrencia(cod);
                 span.className = 'ocorr-desc'; } else { span.textContent = 'Código não reconhecido';
                 span.className = 'ocorr-desc unknown'; }
         }
