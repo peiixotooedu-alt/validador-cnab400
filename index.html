@@ -1345,18 +1345,19 @@ body{color:var(--text)}
                         <div class="field" style="width:140px">
                             <label for="r_codigoCarteira">Cód. Carteira</label>
                             <select id="r_codigoCarteira">
-                                <option value="">— automático —</option>
+                                <option value="">— Selecione —</option>
                                 <option value="I">I</option>
                                 <option value="E">E</option>
                                 <option value="U">U</option>
                                 <option value="D">D</option>
+                                <option value="BRANCO">Em branco (se aplicável)</option>
                             </select>
                             <span class="field-hint">Pos. 108</span>
                         </div>
                         <div class="field" style="width:170px">
                             <label for="r_ocorrencia">Ocorrência</label>
                             <select id="r_ocorrencia">
-                                <option value="">— qualquer —</option>
+                                <option value="">— Selecione —</option>
                                 <option value="01">01 – Entrada</option>
                                 <option value="02">02 – Baixa</option>
                                 <option value="04">04 – Abatimento</option>
@@ -1382,17 +1383,17 @@ body{color:var(--text)}
                         </div>
                     </div>
 
-                    <div class="config-section-title">Faixa do Nosso Número (opcional)</div>
+                    <div class="config-section-title">Faixa do Nosso Número (quando atribuído na remessa)</div>
                     <div class="config-row">
                         <div class="field" style="width:160px">
                             <label for="r_faixaInicial">Inicial</label>
                             <input type="text" id="r_faixaInicial" placeholder="Ex: 00000001" maxlength="8" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'')">
-                            <span class="field-hint">Opcional · informe os dois limites</span>
+                            <span class="field-hint">Informe os dois limites quando aplicável</span>
                         </div>
                         <div class="field" style="width:160px">
                             <label for="r_faixaFinal">Final</label>
                             <input type="text" id="r_faixaFinal" placeholder="Ex: 99999999" maxlength="8" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'')">
-                            <span class="field-hint">Opcional · informe os dois limites</span>
+                            <span class="field-hint">Informe os dois limites quando aplicável</span>
                         </div>
                     </div>
 
@@ -1406,7 +1407,7 @@ body{color:var(--text)}
             <div class="card cn-upload" id="r_uploadPanel">
                 <div class="card-header"><h3><span class="cn-step" aria-hidden="true">02</span> Arquivo de remessa</h3></div>
                 <div class="card-body">
-                    <p>Remessa padrão Itaú Cobrança CNAB 400 (jul/2022). Os parâmetros servem para conferência adicional; a análise é local e não substitui a homologação do Itaú.</p>
+                    <p>Remessa padrão Itaú Cobrança CNAB 400 (jul/2022). Preencha os valores esperados aplicáveis. O resultado indica o que falta no formulário ou o que diverge no arquivo. A análise é local e não substitui a homologação do Itaú.</p>
                     <div class="drop-zone" id="r_dropZone" onclick="document.getElementById('r_fileInput').click()" ondragover="handleDragOver(event,'r_dropZone')" ondragleave="handleDragLeave(event,'r_dropZone')" ondrop="handleDrop(event,'r')">
                         <span class="drop-icon"><svg class="cn-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/></svg></span>
                         <div class="drop-title">Arraste o arquivo até aqui</div>
@@ -1561,11 +1562,12 @@ body{color:var(--text)}
                         <div class="field" style="width:140px">
                             <label for="i_codigoCarteira">Cód. Carteira</label>
                             <select id="i_codigoCarteira">
-                                <option value="">—</option>
+                                <option value="">— Selecione —</option>
                                 <option value="E">E</option>
                                 <option value="D">D</option>
                                 <option value="I">I</option>
                                 <option value="U">U</option>
+                                <option value="BRANCO">Em branco (se aplicável)</option>
                             </select>
                             <span class="field-hint">Pos. 108</span>
                         </div>
@@ -1581,7 +1583,7 @@ body{color:var(--text)}
                         </div>
                     </div>
 
-                    <div class="config-section-title">Conferência opcional: primeiros 6 boletos</div>
+                    <div class="config-section-title">Valores esperados dos primeiros 6 boletos</div>
                     <div class="reg-header-row">
                         <div class="reg-col-label"></div>
                         <div class="reg-col"><span class="reg-col-title">Nosso Número (8)</span></div>
@@ -1590,6 +1592,7 @@ body{color:var(--text)}
                         <div class="reg-col-desc"><span class="reg-col-title">Descrição</span></div>
                     </div>
                     <div id="i_regRows"></div>
+                    <p class="field-hint">Preencha os campos aplicáveis aos boletos presentes no arquivo. Do 7º em diante, esses três campos passam apenas pela conferência do layout.</p>
 
                     <div style="display:flex;gap:10px;margin-top:16px;">
                         <button class="btn btn-danger btn-sm" onclick="limparParametros('i')">🗑 Limpar</button>
@@ -1600,7 +1603,7 @@ body{color:var(--text)}
             <div class="card cn-upload" id="i_uploadPanel">
                 <div class="card-header"><h3><span class="cn-step" aria-hidden="true">02</span> Arquivo de remessa</h3></div>
                 <div class="card-body">
-                    <p>Remessa padrão Itaú Cobrança CNAB 400 (jul/2022). Os parâmetros servem para conferência adicional; a análise é local e não substitui a homologação do Itaú.</p>
+                    <p>Remessa padrão Itaú Cobrança CNAB 400 (jul/2022). Preencha os valores esperados aplicáveis. O resultado indica o que falta no formulário ou o que diverge no arquivo. A análise é local e não substitui a homologação do Itaú.</p>
                     <div class="drop-zone" id="i_dropZone" onclick="document.getElementById('i_fileInput').click()" ondragover="handleDragOver(event,'i_dropZone')" ondragleave="handleDragLeave(event,'i_dropZone')" ondrop="handleDrop(event,'i')">
                         <span class="drop-icon"><svg class="cn-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/></svg></span>
                         <div class="drop-title">Arraste o arquivo até aqui</div>
@@ -1982,7 +1985,7 @@ body{color:var(--text)}
                 cod = document.getElementById(idCodigo);
             if (!sel || !cod) return;
             var c = carteiraOficial(sel.value);
-            cod.value = c && c.cod ? c.cod : '';
+            cod.value = c && c.cod !== null ? (c.cod || 'BRANCO') : '';
         }
 
         // ============= NORMALIZAÇÃO DE STRINGS =============
@@ -2051,11 +2054,15 @@ body{color:var(--text)}
             if (linhas[linhas.length - 1] === '') linhas.pop(); // um terminador é normal; linhas vazias internas não.
             var validacoes = [], atual = null, header = null, nHeader = 0, nTrailer = 0, nDetalhe = 0;
             var nnEntrada = new Set(), utf8 = encoding === 'UTF-8', encoder = utf8 ? new TextEncoder() : null;
-            var f0 = cfg.faixaInicial, f1 = cfg.faixaFinal;
-            var faixaOk = !f0 && !f1 || /^\d{1,8}$/.test(f0 || '') && /^\d{1,8}$/.test(f1 || '') && Number(f0) <= Number(f1);
-            function emitir(c, n, p, e, f, t, ok) { validacoes.push(mkV(c, n, p, e, f, t, !!ok)); }
+            var f0 = cfg.faixaInicial || '', f1 = cfg.faixaFinal || '';
+            var faixaOk = /^\d{1,8}$/.test(f0) && /^\d{1,8}$/.test(f1) && Number(f0) <= Number(f1);
+            var comparacoesComErro = new Set();
+            function emitir(c, n, p, e, f, t, ok) {
+                var item = mkV(c, n, p, e, f, t, !!ok);
+                validacoes.push(item);
+                return item;
+            }
             function estrutura(c, n, p, e, f, ok) { emitir(c, n, p, e, f, 'Estrutura', ok); }
-            if (!faixaOk) emitir('Faixa do Nosso Número', 0, 'Parâmetros', 'Dois limites de até 8 dígitos; inicial ≤ final', (f0 || '∅') + ' a ' + (f1 || '∅'), 'Parâmetro', false);
             function fecharBoleto() {
                 if (atual && ['03','04'].includes(atual.ci) && !atual.cont[5]) estrutura('Beneficiário final sem complemento', atual.n, '2–3', 'Registro tipo 5 para o beneficiário final (notas 1 e 30)', 'Ausente', false);
                 if (atual && atual.oc === '49' && !atual.cont[2]) estrutura('Alteração de multa', atual.n, '109–110', 'Registro tipo 2 após a ocorrência 49 (nota 6B)', 'Ausente', false);
@@ -2073,12 +2080,26 @@ body{color:var(--text)}
                 function num(c, a, b, req) { var s = get(a, b); add(c, a, b, req ? 'Dígitos, valor diferente de zero' : 'Somente dígitos', isNumeric(s) && (!req || !isZeros(s))); }
                 function txt(c, a, b, req) { var s = get(a, b); add(c, a, b, 'Texto alinhado à esquerda, sem acentos ou caracteres de controle' + (req ? '; obrigatório' : ''), textoCNAB(s) && (!req || !isBrancos(s))); }
                 function data(c, a, b, op, livre) { var s = get(a, b); add(c, a, b, 'DDMMAA válido' + (op ? ' ou 000000' : '') + (livre ? ' ou 999999 (nota 7)' : ''), dataOrdenavel(s) || (op && s === '000000') || (livre && s === '999999')); }
-                function param(c, a, b, esperado, tipo) {
-                    if (!esperado) return;
+                function comparar(c, a, b, esperado, ok, motivo) {
+                    var p = a === b ? String(a) : a + '–' + b;
+                    if (!ok) comparacoesComErro.add(n + ':' + p);
+                    var obtido = get(a, b);
+                    var item = emitir(c + ' (' + (motivo || (ok ? 'valor esperado' : 'valor diferente')) + ')',
+                        n, p, esperado, isBrancos(obtido) ? '(em branco no arquivo)' : obtido, nome, ok);
+                    item.comparacao = true;
+                }
+                function param(c, a, b, esperado, tipo, aplicavel) {
                     var obtido = get(a, b), e = esperado;
-                    if (tipo === 'dig') e = formatZeros(e, b - a + 1);
+                    if (e === '' || e === undefined || e === null) {
+                        if (aplicavel !== false) comparar(c, a, b, 'Informe no formulário', false, 'parâmetro não preenchido');
+                        return;
+                    }
+                    if (tipo === 'dig' || tipo === 'instrucao') e = formatZeros(e, b - a + 1);
+                    if (tipo === 'instrucao' && obtido === '  ' && e === '00') obtido = '00';
                     if (tipo === 'texto') { e = normalizarTexto(e).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase(); obtido = normalizarTexto(obtido).toUpperCase(); }
-                    add(c + ' (parâmetro)', a, b, e, obtido === e);
+                    if (tipo === 'literal') obtido = obtido.trimEnd();
+                    if (tipo === 'carteira' && e === 'BRANCO') e = ' ';
+                    comparar(c, a, b, e === ' ' ? '(em branco no arquivo)' : e, obtido === e);
                 }
                 function doc(c, a, b, tipo, opc) {
                     var s = get(a, b);
@@ -2135,10 +2156,12 @@ body{color:var(--text)}
                         venc: get(121,126), emi:get(151,156), valor:Number(get(127,139)), especie:get(148,149),
                         desconto:Number(get(180,192)), abat:Number(get(206,218)), totalRateio:0, tipoRateio:null};
                     add('Código de ocorrência',109,110,'Ocorrência da remessa (nota 6; 34 apenas para espécie 18, nota 10)', Object.hasOwn(OCORRENCIAS, oc) || (oc === '34' && (atual.especie === '18' || atual.especie === '  ')), oc + ' · ' + descOcorrencia(oc));
-                    param('Ocorrência',109,110,modoInstrucao ? (Array.isArray(cfg.ocorrencia) && cfg.ocorrencia[nDetalhe]) : cfg.ocorrencia,'dig');
+                    var compararBoleto = modoInstrucao && nDetalhe <= 6;
+                    if (!modoInstrucao || compararBoleto) param('Ocorrência' + (compararBoleto ? ' do boleto ' + nDetalhe : ''),109,110,
+                        modoInstrucao ? cfg.ocorrencia?.[nDetalhe] : cfg.ocorrencia,'dig');
                     add('Tipo de inscrição',2,3,entrada ? '01–04 (nota 1)' : '00 se não informado, senão 01–04 (notas 1 e 6)', podeIdentificar || (!entrada && ci === '00'));
                     if (podeIdentificar || ci === '00') doc('CPF/CNPJ do beneficiário',4,17,ci,!entrada);
-                    if (podeIdentificar) param('CPF/CNPJ',4,17,cfg.numeroInscricao,'dig');
+                    param('CPF/CNPJ',4,17,cfg.numeroInscricao,'dig',entrada || podeIdentificar);
                     fix('Zeros',22,23,'00'); br(30,33);
                     var aleg = get(34,37);
                     if (oc === '35' || oc === '38') add('Instrução/alegação cancelada',34,37,oc === '35' ? '1156, 2261 ou 2196 (notas 6G e 11G)' : 'Código de alegação da nota 20, tabela 6', (oc === '35' ? CANCELAMENTOS : ALEGACOES).has(aleg));
@@ -2147,26 +2170,27 @@ body{color:var(--text)}
                     if (ehEscrituralInicial) fix('Nosso Número',63,70,'00000000','entrada escritural, nota 3');
                     else {
                         num('Nosso Número',63,70,true);
-                        if (modoInstrucao && cfg.nossoNumero) param('Nosso Número',63,70,cfg.nossoNumero[nDetalhe],'dig');
-                        if (faixaOk && f0 && f1) add('Faixa do Nosso Número',63,70,formatZeros(f0,8) + ' a ' + formatZeros(f1,8), isNumeric(nn) && Number(nn) >= Number(f0) && Number(nn) <= Number(f1));
+                        if (!modoInstrucao) {
+                            if (!f0 || !f1) comparar('Faixa do Nosso Número',63,70,'Informe ' + (!f0 && !f1 ? 'os dois limites' : !f0 ? 'o limite inicial' : 'o limite final') + ' no formulário',false,'parâmetro não preenchido');
+                            else if (!faixaOk) comparar('Faixa do Nosso Número',63,70,'Dois limites de até 8 dígitos; inicial ≤ final',false,'parâmetro inválido');
+                            else comparar('Faixa do Nosso Número',63,70,formatZeros(f0,8) + ' a ' + formatZeros(f1,8),isNumeric(nn) && Number(nn) >= Number(f0) && Number(nn) <= Number(f1));
+                        }
                         if (entrada && isNumeric(nn) && !isZeros(nn)) {
                             var id = dConta.ag + dConta.cc + cart + nn;
                             if (nnEntrada.has(id)) add('Nosso Número duplicado',63,70,'Não repetir o mesmo boleto em nova entrada (nota 3)',false);
                             nnEntrada.add(id);
                         }
                     }
+                    if (compararBoleto) param('Nosso Número do boleto ' + nDetalhe,63,70,cfg.nossoNumero?.[nDetalhe],'dig',!ehEscrituralInicial);
                     if (cart === '147' || cart === '150' || !regra) num('Quantidade de moeda variável',71,83,false);
                     else fix('Quantidade de moeda (real)',71,83,'0000000000000','nota 4');
                     num('Número da carteira',84,86,true); param('Carteira',84,86,cfg.numeroCarteira,'dig');
                     txt('Uso do banco / duplicata ou fatura',87,107,false);
                     if (regra && regra.cod !== null) fix('Código da carteira',108,108,regra.cod || ' ','nota 5');
                     else add('Código da carteira',108,108,'I, E, U, D ou branco; confirmar com o Itaú se a carteira não consta na nota 5',['I','E','U','D',' '].includes(ccod));
-                    param('Código da carteira',108,108,cfg.codigoCarteira);
+                    param('Código da carteira',108,108,cfg.codigoCarteira,'carteira');
                     txt('Seu Número (documento)',111,120,oc === '08');
-                    if (modoInstrucao && cfg.seuNumero && cfg.seuNumero[nDetalhe]) {
-                        var sn = get(111,120).trimEnd(), se = cfg.seuNumero[nDetalhe];
-                        add('Seu Número (parâmetro)',111,120,se,sn === se || (isNumeric(sn) && isNumeric(se) && formatZeros(sn,10) === formatZeros(se,10)));
-                    }
+                    if (compararBoleto) param('Seu Número do boleto ' + nDetalhe,111,120,cfg.seuNumero?.[nDetalhe],'literal',oc === '08' || !isBrancos(get(111,120)));
                     data('Vencimento',121,126,!entrada && oc !== '06' && oc !== '37',true);
                     num('Valor nominal',127,139,entrada || INSTR_COM_VALOR.has(oc));
                     add('Código do banco',140,142,entrada ? '341' : '341 ou 000 (campo não obrigatório na instrução)',get(140,142) === '341' || (!entrada && get(140,142) === '000'));
@@ -2179,10 +2203,7 @@ body{color:var(--text)}
                     ins.forEach(function(v, k) {
                         var pos = 157+2*k;
                         add((k+1) + 'ª instrução de cobrança',pos,pos+1,'Código da nota 11, 00 ou brancos quando não utilizado',INSTRUCOES.has(v) || v === '  ');
-                        if (entrada || v !== '  ') {
-                            var p = cfg['instrucao'+(k+1)];
-                            if (p) add((k+1) + 'ª instrução (parâmetro)',pos,pos+1,formatZeros(p,2),v === formatZeros(p,2) || (v === '  ' && formatZeros(p,2) === '00'));
-                        }
+                        param((k+1) + 'ª instrução',pos,pos+1,cfg['instrucao'+(k+1)],'instrucao',entrada || (v !== '  ' && v !== '00'));
                     });
                     if (ins.includes('66') && ins.some(function(v) {return INSTR_PROTESTO.has(v);})) add('Protesto e negativação',157,160,'Não enviar as duas instruções no mesmo boleto (nota 11A/K)',false);
                     num('Juros de um dia',161,173,ins.includes('44'));
@@ -2311,7 +2332,17 @@ body{color:var(--text)}
             if (!nHeader) estrutura('Header ausente',0,'Arquivo','Registro tipo 0 na primeira linha','Ausente',false);
             if (!nDetalhe) estrutura('Detalhe obrigatório ausente',0,'Arquivo','Ao menos um registro tipo 1','Ausente',false);
             if (!nTrailer) estrutura('Trailer ausente',0,'Arquivo','Registro tipo 9 na última linha','Ausente',false);
-            return {validacoes: validacoes, numLinhas: linhas.length};
+            if (modoInstrucao) {
+                for (var k = nDetalhe + 1; k <= 6; k++) {
+                    [['Nosso Número','63–70',cfg.nossoNumero?.[k]], ['Seu Número','111–120',cfg.seuNumero?.[k]], ['Ocorrência','109–110',cfg.ocorrencia?.[k]]].forEach(function(p) {
+                        if (p[2]) emitir(p[0] + ' do boleto ' + k + ' (registro ausente)',0,p[1],p[2],'Boleto não encontrado no arquivo','Parâmetro',false);
+                    });
+                }
+            }
+            // Uma checagem de formato bem-sucedida não pode dar OK no mesmo campo quando a conferência do valor falhou.
+            return {validacoes: validacoes.filter(function(x) {
+                return x.comparacao || !x.status || !comparacoesComErro.has(x.linhaArquivo + ':' + x.posicao);
+            }), numLinhas: linhas.length};
         }
 
         // ============= RENDER =============
